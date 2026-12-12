@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from homepage import homepage
+from details import render_details
 
 
 def link(path, label):
@@ -66,6 +67,7 @@ def render(root):
              directory([('../', 'Parent directory'), ('Packages.toml', 'Packages.toml')]) + package_table(packages, '../../'))
     page(root / 'dists/index.html', 'Distributions', directory([('../', 'Parent directory')] + [(index.parent.name + '/', index.parent.name + '/') for index, _ in distributions]))
     page(root / 'pool/index.html', 'Package archives', directory([('../', 'Parent directory')] + [(Path(name).name, Path(name).name) for name in sorted(archives)]))
+    render_details(root, distributions)
     (root / 'index.html').write_text(homepage(distributions), encoding='utf-8')
 
 

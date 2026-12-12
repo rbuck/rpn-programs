@@ -10,5 +10,5 @@ this = "A"
 [metadata]
 description = "Scaled power function"
 license = "MIT"
-categories = ["mathematics"]
+categories = ["mathematics", "photography"]
 keywords = ["power", "exponentiation", "scaling"]

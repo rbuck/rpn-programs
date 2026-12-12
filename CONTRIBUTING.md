@@ -38,7 +38,7 @@ make html
 make serve
 ```
 
-Open http://127.0.0.1:8000/ and follow the distribution and archive links. Use `make serve PORT=8080` to select another port. The browser reads published indexes, not source manifests. The local HTTP server is for browser inspection, not RPS HTTPS acquisition.
+Open http://127.0.0.1:8000/ and follow category, package version and archive links. Use `make serve PORT=8080` to select another port. The browser reads published indexes and archives, not source manifests. The generated browse/ subtree is rebuilt on each render. Documentation supports headings, paragraphs, lists and inline code. The local HTTP server is for browser inspection, not RPS HTTPS acquisition.
 
 ## Publishing releases
 

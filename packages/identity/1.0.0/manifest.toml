@@ -10,5 +10,5 @@ this = "A"
 [metadata]
 description = "Identity function"
 license = "MIT"
-categories = ["mathematics"]
+categories = ["mathematics", "photography"]
 keywords = ["identity", "function"]

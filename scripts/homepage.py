@@ -8,6 +8,7 @@ CATEGORIES = ('engineering', 'finance', 'games', 'mathematics', 'navigation',
 
 
 def homepage(distributions):
+    from details import package_path
     names = [index.parent.name for index, _ in distributions]
     default = 'stable' if 'stable' in names else names[0]
     options = ''.join(f'<option value="{escape(name)}"'
@@ -24,7 +25,7 @@ def homepage(distributions):
             keywords = pkg.get('keywords', [])
             search = ' '.join([pkg['name'], pkg['description'], *keywords])
             entries.append(f'''<article data-distribution="{escape(index.parent.name)}" data-categories="{escape(' '.join(cats))}" data-search="{escape(search)}">
-<div class="line"><a href="{escape(quote(pkg['filename'], safe='/'))}">{escape(pkg['name'])}</a><small>{escape(pkg['version'])}</small></div>
+<div class="line"><a href="{escape(quote(package_path(index.parent.name, pkg), safe='/'))}">{escape(pkg['name'])}</a><small>{escape(pkg['version'])}</small></div>
 <p>{escape(pkg['description'])}</p><small>{escape(' · '.join([*cats, pkg['license']]))}</small>
 <small>Keywords: {escape(', '.join(keywords))}</small></article>''')
     return f'''<!doctype html>
@@ -63,7 +64,7 @@ article {{ border-top: 1px solid #ddd; padding: 20px 0; }} article p {{ margin: 
 <div class="line"><small id="count" aria-live="polite"></small><button type="button" id="reset">Reset filters</button></div></section>
 <div id="results">{''.join(entries)}<p id="empty" hidden>No matching packages.</p></div>
 <noscript><p>Enable JavaScript to filter packages. All published versions are listed above.</p></noscript>
-<footer><a href="dists/">Browse distributions</a> · <a id="index" href="dists/{quote(default, safe='')}/Packages.toml">Repository index</a> · <a href="pool/">Package archives</a></footer>
+<footer><a id="browse" href="browse/{quote(default, safe='')}/categories/">Browse categories</a> · <a id="index" href="dists/{quote(default, safe='')}/Packages.toml">Repository index</a> · <a href="pool/">Package archives</a></footer>
 <script>
 const distribution = document.getElementById('distribution');
 const query = document.getElementById('query');
@@ -83,6 +84,7 @@ function update() {{
     document.getElementById('total').textContent = `${{current.length}} packages`;
     document.getElementById('count').textContent = `${{count}} of ${{current.length}} packages`;
     document.getElementById('empty').hidden = count !== 0;
+    document.getElementById('browse').href = `browse/${{encodeURIComponent(distribution.value)}}/categories/`;
     document.getElementById('index').href = `dists/${{encodeURIComponent(distribution.value)}}/Packages.toml`;
 }}
 query.addEventListener('input', update);

@@ -32,7 +32,7 @@ The generated repository resides in `target/publication/`, with `dists/stable/Pa
 
 ### Architecture
 
-Versioned source directories contain `manifest.toml`, `program.rpn`, `README.md` and `LICENSE`. RPS owns archive and index generation. Generated files are not committed. Static HTML indexes are generated from published RPS metadata. GitHub Pages deployment is a subsequent milestone.
+Versioned source directories contain `manifest.toml`, `program.rpn`, `README.md` and `LICENSE`. RPS owns archive and index generation. Generated files are not committed. Static HTML indexes are generated from published RPS metadata. Category and version-specific package pages display documentation and source from published archives. GitHub Pages deployment is a subsequent milestone.
 
 ### Documentation
 

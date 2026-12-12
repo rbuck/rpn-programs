@@ -10,5 +10,5 @@ this = "A"
 [metadata]
 description = "Log-log interpolation"
 license = "MIT"
-categories = ["mathematics"]
+categories = ["mathematics", "photography"]
 keywords = ["logarithm", "interpolation", "power-law"]
