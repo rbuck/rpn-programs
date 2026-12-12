@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "power"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Scaled power function"
+license = "MIT"
+categories = ["mathematics"]
+keywords = ["power", "exponentiation", "scaling"]

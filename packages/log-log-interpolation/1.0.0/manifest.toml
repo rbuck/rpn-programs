@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "log-log-interpolation"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Log-log interpolation"
+license = "MIT"
+categories = ["mathematics"]
+keywords = ["logarithm", "interpolation", "power-law"]

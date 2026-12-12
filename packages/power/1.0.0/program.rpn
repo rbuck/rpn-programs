@@ -1,0 +1,7 @@
+LBL A
+RCL 0
+RCL 2
+POW
+RCL 1
+MUL
+RTN

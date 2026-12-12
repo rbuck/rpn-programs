@@ -1,40 +1,35 @@
-NAME:=rpn-programs
-VERSION:=$(shell git describe --always --match='v*' --dirty --tags)
+RPS ?= rps
+DISTRIBUTION ?= stable
+PACKAGES := $(sort $(wildcard packages/*/*/manifest.toml))
 
-BUILD_DATE=$(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
-GIT_COMMIT?=$(shell git rev-parse --short HEAD)
-GIT_DESCRIBE?=$(shell git describe --tags --always)
-GIT_TREE_STATE?=$(shell test -n "`git status --porcelain`" && echo "dirty" || echo "clean")
-GIT_VERSION?=$(shell git describe --long --match='v*' --dirty 2>/dev/null || echo "v0.1.0")
-GIT_MAJOR_VERSION=$(shell echo $(GIT_VERSION) | cut -f1 -d'.' | cut -f2 -d'v')
-GIT_MINOR_VERSION=$(shell echo $(GIT_VERSION) | cut -f2 -d'.')
+.DEFAULT_GOAL := help
 
-export BUILD_DATE
-export GIT_COMMIT
-export GIT_DESCRIBE
-export GIT_TREE_STATE
-export GIT_VERSION
-
-#:help: help    | Displays the GNU makefile help
+#:help: help     | Displays the GNU makefile help
 .PHONY: help
 help: ; @sed -n 's/^#:help://p' Makefile
 
-#:help: validate | Validates the code
+#:help: validate | Validates all package sources
 .PHONY: validate
 validate:
-	@exec echo "Validating code..."
+	@set -eu; test -n "$(PACKAGES)"; for manifest in $(PACKAGES); do \
+		$(RPS) validate "$${manifest%/manifest.toml}"; \
+	done
 
-#:help: publish | Publishes the packages
+#:help: publish  | Publishes all packages locally
 .PHONY: publish
-publish:
-	@exec echo "Publishing packages..."
+publish: validate
+	@mkdir -p target
+	@set -eu; uri=$$(python -c 'from pathlib import Path; print(Path("target/publication").resolve().as_uri() + "/")'); \
+		$(RPS) repository init "$$uri" --distribution "$(DISTRIBUTION)"; \
+		for manifest in $(PACKAGES); do \
+			$(RPS) publish "$${manifest%/manifest.toml}" --repository "$$uri" --distribution "$(DISTRIBUTION)"; \
+		done
 
-#:help: clean   | Cleans the build environment
+#:help: clean    | Removes generated publication artifacts
 .PHONY: clean
 clean:
-	@exec cargo clean
-	@rm -fr target
+	rm -rf target
 
-#:help: all     | Runs validate and publish
+#:help: all      | Runs validate and publish
 .PHONY: all
-all: validate publish
+all: publish

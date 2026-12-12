@@ -1,0 +1,75 @@
+; Log-log interpolation
+;
+; Interpolates between two positive reference points along a straight
+; line in logarithmic coordinates. This is equivalent to a power-law
+; interpolation anchored at both reference points.
+;
+; Formula:
+;   w = (ln(x) - ln(x0)) / (ln(x1) - ln(x0))
+;   y = exp(ln(y0) + w * (ln(y1) - ln(y0)))
+;
+; Inputs:
+;   R0 = x, independent variable to interpolate
+;   R1 = x0, lower reference abscissa
+;   R2 = y0, lower reference ordinate
+;   R3 = x1, upper reference abscissa
+;   R4 = y1, upper reference ordinate
+;
+; Outputs:
+;   X = y, interpolated ordinate
+;
+; Preconditions:
+;   All five inputs must be positive.
+;   x0 < x1.
+;   x0 <= x <= x1.
+;   The calculator must be in real mode with stack lift enabled.
+;
+; Numerical considerations:
+;   Intermediate and final results must remain representable.
+;   The computed logarithmic interval width must not round to zero.
+;   Finite-precision arithmetic may introduce rounding errors,
+;   including at the reference endpoints.
+;
+; The caller is responsible for input validation, interval selection,
+; and exact endpoint handling when required. This program does not
+; enforce interpolation bounds or implement endpoint shortcuts.
+;
+; No storage registers are modified.
+; Other stack values are unspecified.
+;
+; Entry: LBL A
+; Return: RTN
+
+LBL A
+
+; Compute the logarithmic distance from the lower reference abscissa.
+RCL 0
+LN
+RCL 1
+LN
+SUB
+
+; Compute the fractional position in logarithmic coordinates.
+RCL 3
+LN
+RCL 1
+LN
+SUB
+DIV
+
+; Compute the weighted change in logarithmic ordinate.
+RCL 4
+LN
+RCL 2
+LN
+SUB
+MUL
+
+; Anchor the interpolated value at the lower reference ordinate.
+RCL 2
+LN
+ADD
+
+; Convert from logarithmic to original coordinates.
+EXP
+RTN
