@@ -1,0 +1,57 @@
+name: Publish
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: Allow first deployment when no previous index exists
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: publication
+          path: target/publication
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Verify publication against deployed index
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          BOOTSTRAP: ${{ inputs.bootstrap || false }}
+        run: |
+          args=()
+          if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
+          python scripts/verify_publication.py target/publication --previous "$PAGES_URL" "${args[@]}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/publication
+      - uses: actions/deploy-pages@v4
+        id: deployment

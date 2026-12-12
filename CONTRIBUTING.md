@@ -42,4 +42,8 @@ Open http://127.0.0.1:8000/ and follow category, package version and archive lin
 
 ## Publishing releases
 
-Commit package sources to `master` after validation. Automated deployment and cross-build immutability checks will be introduced separately. A clean local rebuild alone does not enforce immutability against previously deployed archives.
+Commit package sources to `master` after validation. Pull requests run CI; pushes to `master` run the same build and deploy to GitHub Pages. CI uses the pinned RPS release in `.github/workflows/ci.yml`. No Git tags are required.
+
+Set Pages source to GitHub Actions and restrict the `github-pages` environment to `master`. For the first deployment only, manually run the Publish workflow on `master` with `bootstrap` enabled. Subsequent deployments must retrieve the previous public index successfully and retain every published coordinate and its metadata unchanged. A missing index fails closed unless explicitly bootstrapping. This comparison covers distributions present in the new build (currently only stable); it is not a permanent publication ledger.
+
+The verifier checks MIT metadata, archive size and SHA-256, and local HTML links. A clean local rebuild alone does not enforce immutability against previously deployed archives.
