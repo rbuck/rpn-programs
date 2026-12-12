@@ -20,18 +20,19 @@ Mathematical routines can be documented, versioned and distributed independently
 
 ### Quick Start
 
-Install the `rps` executable from the RPS project and ensure `rps`, `make` and `python` (Python 3) are on PATH.
+Install the `rps` executable from the RPS project and ensure `rps`, `make` and `python` (Python 3.11 or newer) are on PATH.
 
 ```sh
 make validate
-make publish
+make all
+make serve
 ```
 
-The generated repository resides in `target/publication/`, with `dists/stable/Packages.toml` and package archives under `pool/`.
+The generated repository resides in `target/publication/`, with `dists/stable/Packages.toml` and package archives under `pool/`. Browse the local site at http://127.0.0.1:8000/.
 
 ### Architecture
 
-Versioned source directories contain `manifest.toml`, `program.rpn`, `README.md` and `LICENSE`. RPS owns archive and index generation. Generated files are not committed. HTML browsing and GitHub Pages deployment are subsequent milestones.
+Versioned source directories contain `manifest.toml`, `program.rpn`, `README.md` and `LICENSE`. RPS owns archive and index generation. Generated files are not committed. Static HTML indexes are generated from published RPS metadata. GitHub Pages deployment is a subsequent milestone.
 
 ### Documentation
 

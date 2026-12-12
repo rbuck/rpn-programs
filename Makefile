@@ -1,5 +1,6 @@
 RPS ?= rps
 DISTRIBUTION ?= stable
+PORT ?= 8000
 PACKAGES := $(sort $(wildcard packages/*/*/manifest.toml))
 
 .DEFAULT_GOAL := help
@@ -30,6 +31,16 @@ publish: validate
 clean:
 	rm -rf target
 
-#:help: all      | Runs validate and publish
+#:help: html     | Publishes packages and renders HTML indexes
+.PHONY: html
+html: publish
+	python scripts/render_repository.py target/publication
+
+#:help: serve    | Builds and serves the repository locally
+.PHONY: serve
+serve: html
+	python -m http.server $(PORT) --bind 127.0.0.1 --directory target/publication
+
+#:help: all      | Publishes packages and renders HTML indexes
 .PHONY: all
-all: publish
+all: html

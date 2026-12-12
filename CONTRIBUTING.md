@@ -2,7 +2,7 @@
 
 ## Set up a development shell
 
-Install RPS from its released distribution or build it in its own checkout with `cargo install --path apps/cli --locked`. Ensure `rps`, `make` and `python` (Python 3) are on PATH.
+Install RPS from its released distribution or build it in its own checkout with `cargo install --path apps/cli --locked`. Ensure `rps`, `make` and `python` (Python 3.11 or newer) are on PATH.
 
 ```sh
 rps --version
@@ -28,6 +28,15 @@ make all
 ```
 
 RPS validates package format, not mathematical correctness. Check numerical results separately on a compatible calculator or engine. Do not commit generated `target/` files.
+
+## Browse the repository
+
+```sh
+make html
+make serve
+```
+
+Open http://127.0.0.1:8000/ and follow the distribution and archive links. Use `make serve PORT=8080` to select another port. The browser reads published indexes, not source manifests. The local HTTP server is for browser inspection, not RPS HTTPS acquisition.
 
 ## Publishing releases
 

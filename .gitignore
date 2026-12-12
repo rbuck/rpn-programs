@@ -5,3 +5,5 @@ __pycache__/
 *.tgz
 *.zip
 *.patch
+.vscode/
+.idea/
