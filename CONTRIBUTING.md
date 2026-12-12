@@ -11,6 +11,8 @@ make help
 
 ## Add or update a package
 
+All packages contributed to the official repository must use the MIT license, including source code and documentation.
+
 Create `packages/<name>/<version>/` with exactly four files: `manifest.toml`, `program.rpn`, `README.md` and `LICENSE`. Follow the existing manifests and canonical ISA mnemonics. Document inputs, outputs, entry label, domain, register effects and reference results. Keep manifest identity consistent with the directory name and version. Retain previous versions; changes to published contents require a new version.
 
 ## Validate and publish locally

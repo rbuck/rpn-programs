@@ -28,7 +28,7 @@ make all
 make serve
 ```
 
-The generated repository resides in `target/publication/`, with `dists/stable/Packages.toml` and package archives under `pool/`. Browse the local site at http://127.0.0.1:8000/.
+The generated repository resides in `target/publication/`, with `dists/stable/Packages.toml` and package archives under `pool/`. Browse the local site at http://127.0.0.1:8000/. Search names, descriptions and keywords, or select categories to filter the published packages.
 
 ### Architecture
 

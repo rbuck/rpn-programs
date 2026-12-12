@@ -6,6 +6,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from homepage import homepage
+
 
 def link(path, label):
     return f'<a href="{escape(quote(path, safe="/"), quote=True)}">{escape(label)}</a>'
@@ -58,15 +60,13 @@ def render(root):
                 raise ValueError(f'Invalid or missing published archive: {filename}')
             archives.add(filename)
         distributions.append((index, packages))
-    sections = []
     for index, packages in distributions:
         name = index.parent.name
         page(index.parent / 'index.html', f'Distribution: {name}',
              directory([('../', 'Parent directory'), ('Packages.toml', 'Packages.toml')]) + package_table(packages, '../../'))
-        sections.append(f'<h2>{escape(name)}</h2>' + package_table(packages, ''))
     page(root / 'dists/index.html', 'Distributions', directory([('../', 'Parent directory')] + [(index.parent.name + '/', index.parent.name + '/') for index, _ in distributions]))
     page(root / 'pool/index.html', 'Package archives', directory([('../', 'Parent directory')] + [(Path(name).name, Path(name).name) for name in sorted(archives)]))
-    page(root / 'index.html', 'RPN programs', '<p>RPN Package System repository for HP-15C-compatible calculators.</p>' + directory([('dists/', 'dists/'), ('pool/', 'pool/')]) + ''.join(sections))
+    (root / 'index.html').write_text(homepage(distributions), encoding='utf-8')
 
 
 if __name__ == '__main__':
