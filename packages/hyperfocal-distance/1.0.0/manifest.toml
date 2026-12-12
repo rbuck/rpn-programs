@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "hyperfocal-distance"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Calculate hyperfocal distance and near depth-of-field limit"
+license = "MIT"
+categories = ["mathematics", "photography"]
+keywords = ["hyperfocal", "depth-of-field", "focus", "landscape", "circle-of-confusion"]

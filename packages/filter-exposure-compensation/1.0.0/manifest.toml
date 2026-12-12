@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "filter-exposure-compensation"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Correct exposure time for photographic filters and filter stacks"
+license = "MIT"
+categories = ["mathematics", "photography"]
+keywords = ["filters", "exposure", "neutral-density", "colored-filters", "polarizer", "long-exposure"]

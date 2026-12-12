@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "exposure-value"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Calculate exposure value from aperture and time"
+license = "MIT"
+categories = ["photography", "mathematics"]
+keywords = ["exposure", "ev", "aperture", "shutter-speed"]

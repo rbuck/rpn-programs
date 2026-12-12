@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "bellows-exposure-compensation"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Correct exposure time for additional bellows extension from infinity focus"
+license = "MIT"
+categories = ["mathematics", "photography"]
+keywords = ["bellows", "exposure", "large-format", "macro", "film"]

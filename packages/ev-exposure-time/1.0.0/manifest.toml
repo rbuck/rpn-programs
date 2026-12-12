@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+[package]
+name = "ev-exposure-time"
+version = "1.0.0"
+
+[exports]
+this = "A"
+
+[metadata]
+description = "Calculate exposure time from exposure value and aperture"
+license = "MIT"
+categories = ["photography", "mathematics"]
+keywords = ["exposure", "ev", "shutter-speed"]
