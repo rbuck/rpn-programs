@@ -23,6 +23,7 @@ Mathematical routines can be documented, versioned and distributed independently
 Install the `rps` executable from the RPS project and ensure `rps`, `make` and `python` (Python 3.11 or newer) are on PATH.
 
 ```sh
+python -m pip install -r requirements.txt
 make validate
 make all
 make serve

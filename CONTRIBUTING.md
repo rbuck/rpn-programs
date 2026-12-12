@@ -5,6 +5,7 @@
 Install RPS from its released distribution or build it in its own checkout with `cargo install --path apps/cli --locked`. Ensure `rps`, `make` and `python` (Python 3.11 or newer) are on PATH.
 
 ```sh
+python -m pip install -r requirements.txt
 rps --version
 make help
 ```
@@ -38,7 +39,7 @@ make html
 make serve
 ```
 
-Open http://127.0.0.1:8000/ and follow category, package version and archive links. Use `make serve PORT=8080` to select another port. The browser reads published indexes and archives, not source manifests. The generated browse/ subtree is rebuilt on each render. Documentation supports headings, paragraphs, lists and inline code. The local HTTP server is for browser inspection, not RPS HTTPS acquisition.
+Open http://127.0.0.1:8000/ and follow category, package version and archive links. Use `make serve PORT=8080` to select another port. The browser reads published indexes and archives, not source manifests. The generated browse/ subtree is rebuilt on each render. Documentation uses CommonMark with tables enabled and raw HTML disabled. The local HTTP server is for browser inspection, not RPS HTTPS acquisition.
 
 ## Publishing releases
 

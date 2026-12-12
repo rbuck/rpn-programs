@@ -8,6 +8,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from markdown_it import MarkdownIt
+
 from homepage import CATEGORIES
 
 
@@ -31,6 +33,10 @@ h1 {{ font-size: 24px; }} h2 {{ font-size: 18px; }} h3 {{ font-size: 16px; }}
 a {{ color: #397bbd; text-decoration: none; }} a:hover {{ text-decoration: underline; }}
 nav, small {{ color: #666; font-size: 14px; }} article, section {{ border-top: 1px solid #ddd; padding: 16px 0; }}
 pre {{ background: #fafafa; padding: 12px; overflow: auto; }} dd {{ margin: 0 0 12px; overflow-wrap: anywhere; }}
+.documentation {{ overflow-wrap: anywhere; }}
+.documentation table {{ display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 16px 0; }}
+.documentation th, .documentation td {{ padding: 8px 12px; border-bottom: 1px solid #ddd; text-align: left; }}
+.documentation th {{ background: #fafafa; }}
 @media (max-width: 800px) {{ main {{ margin: 16px; }} }}
 </style></head><body><main><nav aria-label="Breadcrumb">{crumbs}</nav><h1>{escape(title)}</h1>{body}</main></body></html>''', encoding='utf-8')
 
@@ -42,28 +48,13 @@ def listing(packages, prefix):
 
 
 def markdown(source):
-    """Render the small Markdown subset used by package documentation safely."""
-    def inline(value):
-        return re.sub(r'`([^`]+)`', r'<code>\1</code>', escape(value))
-    output = []
-    in_list = False
-    for line in source.splitlines():
-        if not line.startswith('- ') and in_list:
-            output.append('</ul>')
-            in_list = False
-        if line.startswith('- '):
-            if not in_list:
-                output.append('<ul>')
-                in_list = True
-            output.append(f'<li>{inline(line[2:])}</li>')
-        elif match := re.match(r'^(#{1,6}) (.*)$', line):
-            level = min(len(match[1]) + 2, 6)
-            output.append(f'<h{level}>{inline(match[2])}</h{level}>')
-        elif line.strip():
-            output.append(f'<p>{inline(line)}</p>')
-    if in_list:
-        output.append('</ul>')
-    return ''.join(output)
+    """Render package Markdown with tables and without raw HTML."""
+    renderer = MarkdownIt('commonmark', {'html': False}).enable('table')
+    tokens = renderer.parse(source)
+    for token in tokens:
+        if token.type in ('heading_open', 'heading_close'):
+            token.tag = f'h{min(int(token.tag[1:]) + 2, 6)}'
+    return renderer.renderer.render(tokens, renderer.options, {})
 
 
 def archive_text(root, pkg):
@@ -115,7 +106,7 @@ def render_details(root, distributions):
                 deps = ', '.join(f'{n} {v}' for n, v in sorted(pkg.get('dependencies', {}).items()))
                 fields = [('Distribution', escape(dist)), ('Categories', categories), ('Keywords', escape(', '.join(pkg.get('keywords', [])))), ('License', escape(pkg['license'])), ('Dependencies', escape(deps or 'None')), ('Size', f'{pkg["size"]:,} bytes'), ('SHA-256', escape(pkg['sha256']))]
                 body = f'<p>{escape(pkg["description"])}</p><section><h2>Package information</h2><dl>' + ''.join(f'<dt>{k}</dt><dd>{v or "—"}</dd>' for k, v in fields) + '</dl></section>'
-                body += '<section><h2>Documentation</h2>' + markdown(docs['README.md']) + '</section>'
+                body += '<section class="documentation"><h2>Documentation</h2>' + markdown(docs['README.md']) + '</section>'
                 for filename in ('program.rpn', 'manifest.toml', 'LICENSE'):
                     body += f'<section><h2>{filename}</h2><pre>{escape(docs[filename])}</pre></section>'
                 body += '<section>' + link('../../../../../' + pkg['filename'], Path(pkg['filename']).name) + '</section>'
